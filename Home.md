@@ -6,6 +6,6 @@ Ktscraping is a library for scraping data efficiently and easily. Ktscraping off
 
 [[/images/ktscraping_architecture.svg|architecture]]
 
-* **scraping logic**: this is where you generates requests, and extract data from received responses. Extracted data can generate new requests or data item to be exported.
+* **scraping logic**: this is where you generate requests, and extract data from received responses. Extracted data can generate new requests or data item to be exported.
 * **Downloading logic**: this is where the requests are processed, and then the downloader returns a response.
 * **Exporting logic**: this is where the item from extracted data are exported   
