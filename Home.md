@@ -10,6 +10,8 @@ Ktscraping is a library for scraping data efficiently and easily. Ktscraping off
 * **Downloading logic**: this is where the requests are processed, and it results a response.
 * **Exporting logic**: this is where the item from extracted data are exported   
 
+Each middleware are reusable modules that modifies the scraping logic, the downloading logic and the exporter logic.
+
 The scraping process is as as follows: <br />
 1. The spider generates the first request and sends it to the engine via the spider middlewares
 2. Engine forwards requests to the downloader via downloader middlewares
