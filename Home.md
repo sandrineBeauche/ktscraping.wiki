@@ -13,10 +13,7 @@ Ktscraping is a library for scraping data efficiently and easily. Ktscraping off
 Each middleware are reusable modules that modifies the scraping logic, the downloading logic and the exporter logic.
 
 The scraping process is as as follows: <br />
-1. The spider generates the first request and sends it to the engine via the spider middlewares
-2. Engine forwards requests to the downloader via downloader middlewares
-3. Downloader processes the request and returns a response, and sends it to the engine via the downloader middlewares
-4. Engine forwards the response to the spider via the spider middlewares
-5. Spider receives the response and parse it to generate data item to be exported or other requests to be processed by the downloader like the first request. The spider sends the generated data item to the engine via the spider middlewares
-6. The engine forwards data item to the exporter via the pipeline.
-7. The exporter exports the data item
+1. The spider generates the first request and sends it to the downlader via the spider middlewares, the engine and the downloader middlewares
+3. The downloader processes the request, returns a response to the spider via the downloader middlewares, the engine and the spider middlewares
+5. Spider parses the response to generate data item to be exported or other requests to be processed by the downloader like the first request. The spider sends the generated data item to the exporter via the spider middlewares, the engine and the pipelines.
+7. Finally, the exporter exports the data item
