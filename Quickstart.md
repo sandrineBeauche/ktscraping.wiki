@@ -6,3 +6,25 @@ To start using ktscraping:
 
 ## add ktscraping dependency
 
+First, add the ktscraping dependencie to your dependencies section of your build.gradle.
+
+```kotlin
+dependencies {
+    implementation("org.sbm4j:ktscraping:1.0-SNAPSHOT")
+}
+```
+
+As your generated data should be serializable to json with kotlinx serialization module, add this plugin and dependencie to your build.gradle.
+
+```kotlin
+plugins{
+    kotlin("jvm") version "2.1.20"
+    kotlin("plugin.serialization") version "2.1.20"
+}
+
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+}
+```
+
+The version of the plugin serialization should be the same as your kotlin plugin. So you can adapt the version of the serialization to your project.
