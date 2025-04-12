@@ -29,3 +29,19 @@ dependencies {
 ```
 
 The version of the plugin serialization should be the same as your kotlin plugin. So you can adapt the version of the serialization to your project.
+
+## write your data domain
+
+First of all, you should design your data domain, that's it the object you want to extract and export.
+
+```kotlin
+@Serializable
+data class BibItem(
+    val title: String,
+    var authors: String = ""
+): Data() {
+    override fun clone(): Data {
+        return this.copy()
+    }
+}
+```
