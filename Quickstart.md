@@ -45,3 +45,14 @@ data class BoardgameEvent(
     }
 }
 ```
+
+## write your scraping logic
+
+Now it's time to write your scraping logic by creating class that extends AbstractSpider, and implments the performScraping method. The scraping logic has 3 phases:
+> 1. sends a request to the downloader and receive the response
+> 2. extract data from the response
+> 3. send extracted data to the exporter
+
+### sends the request and receives the response
+
+
