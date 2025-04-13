@@ -61,6 +61,10 @@ val response = sendSync(request, subScope)
 val html = response.contents["payload"] as String
 ```
 
+Here we create a request and send it with the sendSync method. `this` represents the spider as the sender of the request, and `subScope` is given by the method performScraping to indicate in which coroutine scope the spider sends the request and waits for the response. 
+
+For a request for a simple html page, the content of the response is contained in `contents` with the key "payload".
+
 ### extracts data
 
 ```kotlin
@@ -71,3 +75,5 @@ val results = htmlDocument(html) {
     }
 }
 ```
+
+Here we extract the data with the [skrape.it library](https://github.com/skrapeit/skrape.it)
