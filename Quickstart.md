@@ -36,9 +36,9 @@ First of all, you should design your data domain, that's it the object you want 
 
 ```kotlin
 @Serializable
-data class BibItem(
+data class BoardgameEvent(
     val title: String,
-    var authors: String = ""
+    val url: String,
 ): Data() {
     override fun clone(): Data {
         return this.copy()
