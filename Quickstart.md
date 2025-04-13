@@ -76,4 +76,10 @@ val results = htmlDocument(html) {
 }
 ```
 
-Here we extract the data with the [skrape.it library](https://github.com/skrapeit/skrape.it)
+Here we extract the data with the [skrape.it library](https://github.com/skrapeit/skrape.it), that is available out of the box. But you can also use your favorite library!
+
+### send extracted data
+
+```kotlin
+results.forEach { task.sendData(it, "site") }
+```
