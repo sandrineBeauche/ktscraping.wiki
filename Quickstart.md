@@ -55,4 +55,19 @@ Now it's time to write your scraping logic by creating class that extends Abstra
 
 ### sends the request and receives the response
 
+```kotlin
+val request = Request(this, "http://www.meeple-breton.fr/2025/01/tous-les-festivals-de-2025.html")
+val response = sendSync(request, subScope)
+val html = response.contents["payload"] as String
+```
 
+### extracts data
+
+```kotlin
+val results = htmlDocument(html) {
+    div("#main") {
+        val links = findFirst("div.entry-content"){ eachLink }
+        links.map { (title, url) -> BoardgameEvent(title, url) }
+    }
+}
+```
