@@ -10,6 +10,16 @@ To start using ktscraping:
 First, add the ktscraping dependencie to your dependencies section of your build.gradle.
 
 ```kotlin
+repositories{
+    maven {
+        url = uri("https://maven.pkg.github.com/sandrineBeauche/ktscraping")
+        credentials {
+            username = "sandrineBeauche"
+            password = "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"
+        }
+    }
+}
+
 dependencies {
     implementation("org.sbm4j:ktscraping:1.0-SNAPSHOT")
 }
