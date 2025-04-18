@@ -120,3 +120,25 @@ class FirstExampleSpider(name: String
     }
 }
 ```
+
+## assemble the crawler
+
+Now we assemble the crawler, by using a simple HTTP downloader, and a pipeline that transforms the data domain objects to JSON. Finally we export these JSON to stdout.
+
+```kotlin
+fun buildCrawler(): Crawler{
+    return crawler("Crawler", {name -> defaultDIModule(name) }){
+        spiderBranch {
+            spider<FirstExampleSpider>("FirstExampleSpider")
+        }
+        downloaderBranch {
+            downloader<HttpClientDownloader>()
+        }
+        pipelineBranch {
+            pipeline<JSONPipeline>{ accumulate = true }
+            exporter<StdOutExporter>()
+        }
+    }
+}
+```
+
