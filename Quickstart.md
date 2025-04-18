@@ -93,3 +93,30 @@ Here we extract the data with the [skrape.it library](https://github.com/skrapei
 ```kotlin
 results.forEach { task.sendData(it, "site") }
 ```
+
+This is the final version of our spider:
+
+```kotlin
+class FirstExampleSpider(name: String
+) : AbstractSpider(name) {
+    override suspend fun performScraping(subScope: CoroutineScope) {
+        task("FetchData", taskMessage = "Fetch event data", slotMode = SlotMode.PROGRESS_BAR_UNDEFINED){ task ->
+            //sends the initial request and get the response
+            val request = Request(this, "http://www.meeple-breton.fr/2025/01/tous-les-festivals-de-2025.html")
+            val response = sendSync(request, subScope)
+            val html = response.contents["payload"] as String
+
+            //extracts data from the response
+            val results = htmlDocument(html) {
+                div("#main") {
+                    val links = findFirst("div.entry-content"){ eachLink }
+                    links.map { (title, url) -> BoardgameEvent(title, url) }
+                }
+            }
+
+            //sends data to the exporter
+            results.forEach { task.sendData(it, "site") }
+        }
+    }
+}
+```
